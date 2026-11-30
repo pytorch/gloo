@@ -30,7 +30,6 @@ Pair::Pair(
       sync_(false),
       busyPoll_(false),
       timeout_(timeout),
-      completionEventsHandled_(0),
       recvPosted_(0),
       ex_(nullptr) {
   int rv;
@@ -111,16 +110,25 @@ Pair::Pair(
     mappedRecvRegions_[i] = make_unique<MemoryRegion>(dev_->pd_);
     postReceive();
   }
+
+  // Let the device thread dispatch completion events to this pair.
+  // Nothing posted above can complete before connect(), so no event
+  // can arrive before this point.
+  dev_->registerPair(this);
 }
 
 Pair::~Pair() {
+  // Stop the device thread from dispatching events to this pair. Once
+  // this returns, the device thread is not inside
+  // handleCompletionEvent() for this pair and will not enter it again.
+  // The device thread acknowledges every completion event itself (see
+  // Device::loop()), so ibv_destroy_cq() below cannot block on an
+  // unacknowledged event.
+  dev_->unregisterPair(this);
+
   std::lock_guard lock(m_);
 
   int rv;
-
-  // Acknowledge number of completion events handled by this
-  // pair's completion queue (also see ibv_get_cq_event(3)).
-  ibv_ack_cq_events(cq_, completionEventsHandled_);
 
   rv = ibv_destroy_qp(qp_);
   GLOO_ENFORCE_EQ(rv, 0);
@@ -540,8 +548,6 @@ bool Pair::isConnected() {
 // completion channel.
 void Pair::handleCompletionEvent() {
   int rv;
-
-  completionEventsHandled_++;
 
   // If in sync mode, the pair was just switched and this is
   // the last notification from the device thread because

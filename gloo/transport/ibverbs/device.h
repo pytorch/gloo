@@ -9,7 +9,9 @@
 #pragma once
 
 #include <atomic>
+#include <mutex>
 #include <thread>
+#include <unordered_set>
 #include <vector>
 
 #include <infiniband/verbs.h>
@@ -70,6 +72,17 @@ class Device : public ::gloo::transport::Device,
   ibv_comp_channel* comp_channel_;
 
   void loop();
+
+  // Pairs register here once their completion queue can produce
+  // events and unregister before they destroy it. The device thread
+  // only dispatches an event to a registered pair, and holds
+  // pairsMutex_ while it acknowledges and dispatches the event, so
+  // once unregisterPair() returns it will not touch that pair again.
+  void registerPair(Pair* pair);
+  void unregisterPair(Pair* pair);
+
+  std::mutex pairsMutex_;
+  std::unordered_set<Pair*> pairs_;
 
   std::atomic<bool> done_;
   std::unique_ptr<std::thread> loop_;

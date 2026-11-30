@@ -146,12 +146,6 @@ class Pair : public ::gloo::transport::Pair {
 
   const std::chrono::milliseconds timeout_;
 
-  // Number of completion events handled by this pair's completion
-  // queue (also see ibv_get_cq_event(3)). This many events need to be
-  // acknowledged prior to destructing the completion queue.
-  // Otherwise, destruction will hang (see ibv_get_cq_event(3)).
-  int completionEventsHandled_;
-
   Address self_;
   Address peer_;
 
