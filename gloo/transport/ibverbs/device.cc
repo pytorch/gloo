@@ -223,16 +223,41 @@ void Device::loop() {
     rv = ibv_get_cq_event(comp_channel_, &cq, &cqContext);
     GLOO_ENFORCE_EQ(rv, 0, "ibv_get_cq_event");
 
+    // Acknowledge the event as soon as we have it, while holding
+    // pairsMutex_. ibv_destroy_cq(3) blocks until every event returned
+    // by ibv_get_cq_event(3) has been acknowledged, so an event that is
+    // acknowledged later (or never) makes Pair::~Pair() hang forever.
+    // Holding pairsMutex_ also keeps the pair alive while we dispatch:
+    // Pair::~Pair() unregisters itself under the same mutex before it
+    // destroys its completion queue.
+    std::lock_guard<std::mutex> lock(pairsMutex_);
+    ibv_ack_cq_events(cq, 1);
+
+    // Completion queue context is a Pair*. If the pair has already
+    // unregistered, it is being destroyed: drop the event.
+    Pair* pair = static_cast<Pair*>(cqContext);
+    if (pairs_.count(pair) == 0) {
+      continue;
+    }
+
     try {
-      // Completion queue context is a Pair*.
       // Delegate handling of this event to the pair itself.
-      Pair* pair = static_cast<Pair*>(cqContext);
       pair->handleCompletionEvent();
     } catch (const std::exception& ex) {
       GLOO_ERROR("Exception while handling completion event: ", ex.what());
       throw;
     }
   }
+}
+
+void Device::registerPair(Pair* pair) {
+  std::lock_guard<std::mutex> lock(pairsMutex_);
+  pairs_.insert(pair);
+}
+
+void Device::unregisterPair(Pair* pair) {
+  std::lock_guard<std::mutex> lock(pairsMutex_);
+  pairs_.erase(pair);
 }
 } // namespace ibverbs
 } // namespace transport
