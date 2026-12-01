@@ -147,6 +147,15 @@ void Pair::connect(const std::vector<char>& bytes) {
 
 void Pair::connectCallback(std::shared_ptr<Socket> socket, const Error& error) {
   std::lock_guard<std::mutex> lock(m_);
+  // The pair may have already failed (e.g. an application timeout). Shut down
+  // a late socket so the peer sees EOF; the loop's pending operation owns it.
+  if (ex_ != nullptr) {
+    if (socket) {
+      ::shutdown(socket->fd(), SHUT_RDWR);
+    }
+    return;
+  }
+
   if (error) {
     signalException(GLOO_ERROR_MSG(error.what()));
     return;
