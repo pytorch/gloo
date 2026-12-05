@@ -8,9 +8,13 @@
 
 #include "gloo/transport/ibverbs/device.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
 #include <string.h>
+#include <exception>
+#include <set>
+#include <sstream>
 
 #include <algorithm>
 
@@ -18,8 +22,10 @@
 #include "gloo/common/linux.h"
 #include "gloo/common/logging.h"
 #include "gloo/common/utils.h"
+#include "gloo/transport/device.h"
 #include "gloo/transport/ibverbs/context.h"
 #include "gloo/transport/ibverbs/pair.h"
+#include "infiniband/verbs.h"
 
 namespace gloo {
 namespace transport {

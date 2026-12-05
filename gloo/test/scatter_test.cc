@@ -6,8 +6,21 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-#include "gloo/math.h"
+#include "gloo/common/error.h"
+#include "gloo/context.h"
 #include "gloo/scatter.h"
+#include "gtest/gtest.h"
+
+#include <stddef.h>
+#include <stdint.h>
+#include <chrono>
+#include <functional>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
+
 #include "gloo/test/base_test.h"
 
 namespace gloo {

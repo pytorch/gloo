@@ -10,8 +10,11 @@
 
 #include <algorithm>
 #include <array>
+#include <compare>
+#include <functional>
 #include <iostream>
 #include <sstream>
+#include <utility>
 
 #include <errno.h>
 #include <fcntl.h>
@@ -20,12 +23,19 @@
 #include <string.h>
 #include <sys/epoll.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
 #include <unistd.h>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/common/memory.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/tcp/address.h"
 #include "gloo/transport/tcp/buffer.h"
 #include "gloo/transport/tcp/context.h"
+#include "gloo/transport/tcp/device.h"
+#include "gloo/transport/tcp/error.h"
+#include "gloo/transport/tcp/socket.h"
 #include "gloo/transport/tcp/unbound_buffer.h"
 
 namespace gloo {

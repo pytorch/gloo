@@ -11,11 +11,17 @@
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
+#include <chrono>
+#include <string>
+#include <utility>
 
 #include <iostream>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/tcp/address.h"
+#include "gloo/transport/tcp/pair.h"
 
 namespace gloo {
 namespace transport {

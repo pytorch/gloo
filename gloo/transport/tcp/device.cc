@@ -8,20 +8,29 @@
 
 #include "gloo/transport/tcp/device.h"
 
+#include <errno.h>
 #include <ifaddrs.h>
 #include <netdb.h>
 #include <netinet/in.h>
 #include <string.h>
 #include <array>
 #include <iostream>
+#include <sstream>
+#include <utility>
 
-#include "gloo/common/error.h"
 #include "gloo/common/linux.h"
 #include "gloo/common/logging.h"
 #include "gloo/common/utils.h"
+#include "gloo/transport/device.h"
+#include "gloo/transport/tcp/address.h"
+#include "gloo/transport/tcp/attr.h"
 #include "gloo/transport/tcp/context.h"
+#include "gloo/transport/tcp/error.h"
 #include "gloo/transport/tcp/helpers.h"
+#include "gloo/transport/tcp/listener.h"
+#include "gloo/transport/tcp/loop.h"
 #include "gloo/transport/tcp/pair.h"
+#include "gloo/transport/tcp/socket.h"
 
 namespace gloo {
 namespace transport {

@@ -4,6 +4,8 @@
 #include <sstream>
 #include <string>
 
+#include "gloo/transport/remote_key.h"
+
 namespace gloo {
 namespace transport {
 namespace ibverbs {
