@@ -20,6 +20,7 @@
 //
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <algorithm>
 #include <cassert>
 #include <chrono>
@@ -27,11 +28,15 @@
 #include <cstring>
 #include <deque>
 #include <functional>
+#include <iterator>
 #include <list>
 #include <memory>
 #include <tuple>
+#include <type_traits>
+#include <typeinfo>
 #include <utility>
 #include <vector>
+#include <version>
 
 #include <uv.h> // @manual
 

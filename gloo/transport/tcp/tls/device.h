@@ -10,6 +10,7 @@
 
 #include "gloo/transport/tcp/device.h"
 
+#include "gloo/transport/device.h"
 namespace gloo {
 namespace transport {
 namespace tcp {

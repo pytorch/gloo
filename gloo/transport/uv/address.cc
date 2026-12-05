@@ -13,7 +13,9 @@
 #else
 #include <arpa/inet.h>
 #endif
+#include <stdio.h>
 #include <string.h>
+#include <utility>
 
 #include <uv.h>
 

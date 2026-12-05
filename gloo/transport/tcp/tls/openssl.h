@@ -8,6 +8,9 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include <openssl/err.h>
 #include <openssl/ssl.h>
 

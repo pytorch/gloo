@@ -8,12 +8,15 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
 #include <deque>
 #include <memory>
 #include <mutex>
 #include <tuple>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include <gloo/common/memory.h>
 #include <gloo/transport/context.h>

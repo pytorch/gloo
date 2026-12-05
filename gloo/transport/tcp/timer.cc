@@ -8,9 +8,15 @@
 
 #include <gloo/transport/tcp/timer.h>
 
+#include <errno.h>
+#include <gloo/transport/tcp/loop.h>
+#include <stdint.h>
 #include <string.h>
+#include <sys/epoll.h>
 #include <sys/timerfd.h>
+#include <time.h>
 #include <unistd.h>
+#include <utility>
 
 #include <gloo/common/error.h>
 #include <gloo/common/logging.h>

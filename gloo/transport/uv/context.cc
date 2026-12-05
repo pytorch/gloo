@@ -8,8 +8,14 @@
 
 #include <gloo/transport/uv/context.h>
 
-#include <gloo/common/error.h>
+#include <mutex>
+#include <utility>
+
 #include <gloo/common/logging.h>
+#include <gloo/common/memory.h>
+#include <gloo/transport/context.h>
+#include <gloo/transport/pair.h>
+#include <gloo/transport/unbound_buffer.h>
 #include <gloo/transport/uv/device.h>
 #include <gloo/transport/uv/pair.h>
 #include <gloo/transport/uv/unbound_buffer.h>

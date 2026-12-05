@@ -8,10 +8,15 @@
 
 #include <gloo/transport/tcp/socket.h>
 
+#include <errno.h>
 #include <fcntl.h>
+#include <gloo/transport/tcp/address.h>
+#include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <string.h>
+#include <sys/time.h>
 #include <unistd.h>
+#include <utility>
 
 #include <gloo/common/logging.h>
 
