@@ -9,11 +9,14 @@
 #include "gloo/transport/tcp/unbound_buffer.h"
 
 #include <string>
+#include <utility>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
 #include "gloo/common/string.h"
+#include "gloo/transport/pair.h"
 #include "gloo/transport/tcp/context.h"
+#include "gloo/transport/unbound_buffer.h"
 
 namespace gloo {
 namespace transport {

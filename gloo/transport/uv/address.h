@@ -15,6 +15,9 @@
 #endif
 
 #include <mutex>
+#include <string>
+#include <type_traits>
+#include <vector>
 
 #include <gloo/transport/address.h>
 

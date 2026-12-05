@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <stdint.h>
+#include <stdlib.h>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -16,10 +18,12 @@
 #include <functional>
 #include <list>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #ifndef _WIN32
@@ -29,6 +33,7 @@
 
 #include <gloo/common/memory.h>
 #include <gloo/transport/pair.h>
+#include <gloo/transport/unbound_buffer.h>
 #include <gloo/transport/uv/address.h>
 #include <gloo/transport/uv/device.h>
 

@@ -9,12 +9,17 @@
 #include <gloo/transport/uv/pair.h>
 
 #include <cstring>
+#include <functional>
 #include <iostream>
+#include <string>
 
 #include <gloo/common/error.h>
 #include <gloo/common/logging.h>
+#include <gloo/common/memory.h>
+#include <gloo/transport/uv/address.h>
 #include <gloo/transport/uv/common.h>
 #include <gloo/transport/uv/context.h>
+#include <gloo/transport/uv/device.h>
 #include <gloo/transport/uv/libuv.h>
 #include <gloo/transport/uv/unbound_buffer.h>
 

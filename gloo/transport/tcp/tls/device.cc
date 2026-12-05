@@ -8,6 +8,9 @@
 
 #include "gloo/transport/tcp/tls/device.h"
 
+#include <utility>
+
+#include "gloo/transport/tcp/device.h"
 #include "gloo/transport/tcp/tls/context.h"
 
 namespace gloo {

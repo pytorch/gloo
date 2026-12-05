@@ -8,17 +8,19 @@
 
 #include <gloo/transport/uv/device.h>
 
+#include <errno.h>
 #include <array>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <sstream>
+#include <utility>
 
+#include <gloo/transport/device.h>
+#include <gloo/transport/uv/address.h>
 #include <uv.h> // @manual
 
-#include <gloo/common/error.h>
 #ifndef _WIN32
-#include <gloo/common/linux.h>
 #else
 #include <gloo/common/win.h> // @manual
 #endif
