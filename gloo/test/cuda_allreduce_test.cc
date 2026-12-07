@@ -6,16 +6,27 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+#include <stddef.h>
 #include <functional>
+#include <initializer_list>
 #include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <variant>
 #include <vector>
 
+#include "gloo/context.h"
 #include "gloo/cuda_allreduce_bcube.h"
 #include "gloo/cuda_allreduce_halving_doubling.h"
 #include "gloo/cuda_allreduce_halving_doubling_pipelined.h"
 #include "gloo/cuda_allreduce_ring.h"
 #include "gloo/cuda_allreduce_ring_chunked.h"
+#include "gloo/test/base_test.h"
 #include "gloo/test/cuda_base_test.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/types.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {

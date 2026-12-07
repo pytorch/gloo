@@ -7,6 +7,7 @@
  */
 
 #include <errno.h>
+#include <string>
 
 #include <functional>
 #include <thread>
@@ -15,6 +16,7 @@
 #include "gloo/common/linux.h"
 #include "gloo/common/linux_devices.h"
 #include "gloo/test/base_test.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {

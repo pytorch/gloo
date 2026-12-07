@@ -7,12 +7,18 @@
  */
 
 #include <functional>
-#include <thread>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <variant>
 #include <vector>
 
 #include "gloo/barrier_all_to_all.h"
+#include "gloo/context.h"
 #include "gloo/rendezvous/context.h"
 #include "gloo/test/base_test.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {
