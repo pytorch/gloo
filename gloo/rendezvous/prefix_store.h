@@ -10,7 +10,10 @@
 
 #include "store.h"
 
+#include <stdint.h>
+#include <chrono>
 #include <memory>
+#include <string>
 
 namespace gloo {
 namespace rendezvous {

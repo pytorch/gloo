@@ -17,6 +17,7 @@
 #include "gloo/context.h"
 #include "gloo/rendezvous/store.h"
 #include "gloo/transport/address.h"
+#include "gloo/transport/buffer.h"
 #include "gloo/transport/device.h"
 
 namespace gloo {

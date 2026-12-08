@@ -8,11 +8,19 @@
 
 #include "gloo/rendezvous/context.h"
 
+#include <stddef.h>
 #include <memory>
+#include <stdexcept>
+#include <utility>
 
+#include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/context.h"
 #include "gloo/rendezvous/store.h"
 #include "gloo/transport/address.h"
+#include "gloo/transport/context.h"
+#include "gloo/transport/device.h"
+#include "gloo/transport/pair.h"
 
 namespace gloo {
 namespace rendezvous {
