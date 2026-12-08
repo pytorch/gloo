@@ -11,9 +11,14 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <string>
+
+#include <sys/types.h>
 
 #include "gloo/common/logging.h"
+#include "gloo/context.h"
 #include "gloo/math.h"
+#include "gloo/transport/unbound_buffer.h"
 #include "gloo/types.h"
 
 namespace gloo {

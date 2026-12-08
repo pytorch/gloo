@@ -8,8 +8,12 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
+#include <chrono>
 #include <functional>
 #include <memory>
+#include <utility>
 
 #include "gloo/context.h"
 #include "gloo/transport/unbound_buffer.h"

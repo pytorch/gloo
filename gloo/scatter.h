@@ -8,7 +8,11 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
+#include <chrono>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include "gloo/context.h"
