@@ -8,10 +8,14 @@
 
 #include <gloo/transport/tcp/loop.h>
 #include <gloo/transport/tcp/timer.h>
+#include <sys/epoll.h>
 
+#include <errno.h>
 #include <fcntl.h>
 #include <string.h>
 #include <unistd.h>
+#include <string>
+#include <utility>
 
 #include <array>
 

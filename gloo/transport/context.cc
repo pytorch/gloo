@@ -7,7 +7,13 @@
  */
 
 #include "gloo/transport/context.h"
+
+#include <sstream>
+
+#include "gloo/common/store.h"
 #include "gloo/common/utils.h"
+#include "gloo/transport/address.h"
+#include "gloo/transport/pair.h"
 
 namespace gloo {
 namespace transport {

@@ -11,11 +11,21 @@
 #include <errno.h>
 #include <string.h>
 #include <unistd.h>
+#include <chrono>
+#include <compare>
+#include <deque>
+#include <map>
+#include <string>
 
 #include <iostream>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/ibverbs/address.h"
+#include "gloo/transport/ibverbs/device.h"
+#include "gloo/transport/ibverbs/pair.h"
+#include "infiniband/verbs.h"
 
 namespace gloo {
 namespace transport {

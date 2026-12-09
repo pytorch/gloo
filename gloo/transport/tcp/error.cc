@@ -11,6 +11,8 @@
 #include <cstring>
 #include <sstream>
 
+#include <gloo/transport/tcp/address.h>
+
 namespace gloo {
 namespace transport {
 namespace tcp {

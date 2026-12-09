@@ -9,6 +9,7 @@
 #include "gloo/transport/pair.h"
 
 #include "gloo/common/string.h"
+#include "gloo/transport/address.h"
 
 namespace gloo {
 namespace transport {

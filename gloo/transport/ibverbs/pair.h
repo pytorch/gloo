@@ -8,11 +8,15 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <deque>
 #include <exception>
+#include <functional>
 #include <list>
 #include <map>
 #include <memory>
@@ -24,6 +28,7 @@
 #include "gloo/transport/ibverbs/device.h"
 #include "gloo/transport/ibverbs/memory_region.h"
 #include "gloo/transport/pair.h"
+#include "infiniband/verbs.h"
 
 namespace gloo {
 namespace transport {

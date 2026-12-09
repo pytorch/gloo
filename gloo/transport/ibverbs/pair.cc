@@ -7,11 +7,22 @@
  */
 
 #include "gloo/transport/ibverbs/pair.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/ibverbs/address.h"
 #include "gloo/transport/ibverbs/buffer.h"
+#include "gloo/transport/ibverbs/device.h"
+#include "gloo/transport/ibverbs/memory_region.h"
+#include "gloo/transport/ibverbs/remote_key.h"
 #include "gloo/transport/ibverbs/unbound_buffer.h"
+#include "gloo/transport/remote_key.h"
+#include "gloo/transport/unbound_buffer.h"
 
+#include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include <compare>
+#include <ios>
+#include <utility>
 
 #include "gloo/common/common.h"
 #include "gloo/common/error.h"

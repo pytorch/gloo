@@ -8,8 +8,13 @@
 
 #pragma once
 
+#include <errno.h>
+#include <chrono>
+#include <compare>
 #include <functional>
 #include <memory>
+#include <string>
+#include <utility>
 
 #include <gloo/common/logging.h>
 #include <gloo/transport/tcp/debug_data.h>

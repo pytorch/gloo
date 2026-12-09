@@ -8,11 +8,14 @@
 
 #include "gloo/transport/ibverbs/context.h"
 
-#include "gloo/common/error.h"
+#include <vector>
+
+#include "gloo/transport/context.h"
 #include "gloo/transport/ibverbs/device.h"
 #include "gloo/transport/ibverbs/pair.h"
 #include "gloo/transport/ibverbs/remote_key.h"
 #include "gloo/transport/ibverbs/unbound_buffer.h"
+#include "gloo/transport/pair.h"
 
 namespace gloo {
 namespace transport {
