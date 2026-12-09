@@ -10,6 +10,7 @@
 
 #include <chrono>
 #include <memory>
+#include <string>
 
 #include "gloo/transport/context.h"
 #include "gloo/transport/pair.h"

@@ -8,8 +8,12 @@
 
 #pragma once
 
+#include <stddef.h>
+#include <stdint.h>
 #include <memory>
+#include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "gloo/common/logging.h"
 #include "gloo/transport/address.h"
