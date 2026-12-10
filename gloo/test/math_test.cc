@@ -7,9 +7,17 @@
  */
 
 #include "gloo/test/base_test.h"
+#include "gloo/types.h"
+#include "gtest/gtest.h"
 
+#include <stddef.h>
+#include <stdint.h>
+#include <array>
 #include <chrono>
+#include <functional>
 #include <iostream>
+#include <string>
+#include <vector>
 
 #include "gloo/math.h"
 
