@@ -88,7 +88,7 @@ void Buffer::waitSend() {
     // The send operation must flush all data to the underlying socket
     // and then call handleSendCompletion. Therefore, the number of
     // send completions must always be positive when calling waitSend.
-    GLOO_ENFORCE_GE(1, sendCompletions_);
+    GLOO_ENFORCE_GE(sendCompletions_, 1);
     sendCompletions_--;
   } else {
     // The device thread will signal completion. If the completion
