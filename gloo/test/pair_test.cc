@@ -119,6 +119,36 @@ TEST_P(PairTest, ReportsPeerRank) {
   });
 }
 
+TEST_P(PairTest, SyncWaitSendRequiresCompletion) {
+  spawn(GetParam(), 2, [&](std::shared_ptr<Context> context) {
+    auto& pair = context->getPair(1 - context->rank);
+    pair->setSync(true, false);
+    char data = 0;
+    auto buffer = pair->createSendBuffer(0, &data, sizeof(data));
+    EXPECT_THROW(buffer->waitSend(), ::gloo::EnforceNotMet);
+  });
+}
+
+TEST_P(PairTest, SyncWaitSendConsumesMultipleCompletions) {
+  spawn(GetParam(), 2, [&](std::shared_ptr<Context> context) {
+    auto& pair = context->getPair(1 - context->rank);
+    pair->setSync(true, false);
+    char data = 0;
+    if (context->rank == 0) {
+      auto buffer = pair->createSendBuffer(0, &data, sizeof(data));
+      buffer->send(0, sizeof(data));
+      buffer->send(0, sizeof(data));
+      EXPECT_NO_THROW(buffer->waitSend());
+      EXPECT_NO_THROW(buffer->waitSend());
+      EXPECT_THROW(buffer->waitSend(), ::gloo::EnforceNotMet);
+    } else {
+      auto buffer = pair->createRecvBuffer(0, &data, sizeof(data));
+      buffer->waitRecv();
+      buffer->waitRecv();
+    }
+  });
+}
+
 // Regression test for the size_t overflow in tcp::Pair::prepareRead.
 //
 // A SEND_BUFFER preamble carries `roffset` and `length` as size_t values read
