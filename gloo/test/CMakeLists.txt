@@ -17,6 +17,11 @@ set(GLOO_TEST_SRCS
   "${CMAKE_CURRENT_SOURCE_DIR}/remote_key_test.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/send_recv_test.cc"
   )
+if(USE_TCP_OPENSSL_LOAD)
+  list(APPEND GLOO_TEST_SRCS
+    "${CMAKE_CURRENT_SOURCE_DIR}/dynamic_library_test.cc"
+    )
+endif()
 set(GLOO_TEST_LIBRARIES)
 
 if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")

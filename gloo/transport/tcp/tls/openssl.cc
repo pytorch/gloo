@@ -11,7 +11,11 @@
 #include "dynamic_library.h"
 namespace {
 DynamicLibrary& get_libssl() {
-  static DynamicLibrary libssl("libssl.so.1.1", "libssl.so.3");
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+  static DynamicLibrary libssl("libssl.so.3", "libssl.so.1.1", "libssl.so");
+#else
+  static DynamicLibrary libssl("libssl.so.1.1", "libssl.so.3", "libssl.so");
+#endif
   return libssl;
 }
 } // namespace
