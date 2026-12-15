@@ -17,11 +17,16 @@ struct DynamicLibrary {
 
   DynamicLibrary(const char* name, const char* alt_name);
 
+  DynamicLibrary(
+      const char* name,
+      const char* alt_name,
+      const char* fallback_name);
+
   void* sym(const char* name);
 
   ~DynamicLibrary();
 
  private:
-  const std::string lib_name;
+  std::string lib_name;
   void* handle = nullptr;
 };

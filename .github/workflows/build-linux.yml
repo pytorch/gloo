@@ -24,6 +24,12 @@ jobs:
             cmake_args: "-DUSE_TCP_OPENSSL_LOAD=ON"
           - runner: ubuntu-24.04-arm
             cmake_args: "-DUSE_LIBUV=ON -DUSE_TCP_OPENSSL_LINK=ON"
+          - runner: ubuntu-latest
+            openssl: system
+            cmake_args: "-DUSE_TCP_OPENSSL_LINK=ON"
+          - runner: ubuntu-latest
+            openssl: system
+            cmake_args: "-DUSE_TCP_OPENSSL_LOAD=ON"
 
     runs-on: ${{ matrix.runner }}
 
@@ -38,8 +44,8 @@ jobs:
       - name: Install apt packages
         run: |
           sudo apt-get install -y wget perl build-essential cmake libibverbs-dev libssl-dev
-      # TODO: upgrade to latest
       - name: Install openssl
+        if: matrix.openssl != 'system'
         run: |
           sudo wget -q https://www.openssl.org/source/openssl-1.1.1b.tar.gz
           sudo tar -xzf openssl-1.1.1b.tar.gz
@@ -75,7 +81,9 @@ jobs:
           sudo apt-get install -y gcc g++
           mkdir -p build
           cd build
-          cmake ../ -DCMAKE_VERBOSE_MAKEFILE=ON -DBUILD_TEST=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo ${{matrix.cmake_args}} -DOPENSSL_ROOT_DIR=/opt/openssl/
+          cmake ../ -DCMAKE_VERBOSE_MAKEFILE=ON -DBUILD_TEST=ON \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo ${{matrix.cmake_args}} \
+            -DOPENSSL_ROOT_DIR=${{ matrix.openssl == 'system' && '/usr' || '/opt/openssl' }}
           make
       - name: Test
         run: |

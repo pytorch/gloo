@@ -10,18 +10,23 @@
 #include <stdexcept>
 
 DynamicLibrary::DynamicLibrary(const char* name, const char* alt_name)
-    : lib_name(name) {
-  handle = dlopen(name, RTLD_LOCAL | RTLD_NOW);
-  if (!handle) {
-    if (alt_name == nullptr) {
-      throw std::runtime_error(dlerror());
-    } else {
-      handle = dlopen(alt_name, RTLD_LOCAL | RTLD_NOW);
-      if (!handle) {
-        throw std::runtime_error(dlerror());
-      }
+    : DynamicLibrary(name, alt_name, nullptr) {}
+
+DynamicLibrary::DynamicLibrary(
+    const char* name,
+    const char* alt_name,
+    const char* fallback_name) {
+  for (const auto* candidate : {name, alt_name, fallback_name}) {
+    if (candidate == nullptr) {
+      continue;
+    }
+    handle = dlopen(candidate, RTLD_LOCAL | RTLD_NOW);
+    if (handle) {
+      lib_name = candidate;
+      return;
     }
   }
+  throw std::runtime_error(dlerror());
 }
 
 void* DynamicLibrary::sym(const char* name) {
