@@ -8,10 +8,12 @@
 
 #pragma once
 
+#include <stddef.h>
 #include <atomic>
 #include <condition_variable>
 #include <exception>
 #include <map>
+#include <memory>
 #include <mutex>
 
 #include <infiniband/verbs.h>

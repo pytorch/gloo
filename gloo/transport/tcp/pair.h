@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <stdint.h>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -24,6 +26,7 @@
 #include <vector>
 
 #include <sys/socket.h>
+#include <sys/types.h>
 #include <sys/uio.h>
 
 #include "gloo/common/error.h"
@@ -33,6 +36,7 @@
 #include "gloo/transport/tcp/device.h"
 #include "gloo/transport/tcp/error.h"
 #include "gloo/transport/tcp/socket.h"
+#include "gloo/transport/unbound_buffer.h"
 
 namespace gloo {
 namespace transport {

@@ -8,7 +8,11 @@
 
 #pragma once
 
+#include <stdint.h>
 #include <mutex>
+#include <string>
+#include <type_traits>
+#include <vector>
 
 #ifdef _WIN32
 #include "gloo/common/win.h" // @manual
@@ -18,6 +22,7 @@
 
 #include "gloo/transport/address.h"
 
+#include <sys/types.h>
 namespace gloo {
 namespace transport {
 namespace tcp {
