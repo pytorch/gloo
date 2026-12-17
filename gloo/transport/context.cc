@@ -7,6 +7,9 @@
  */
 
 #include "gloo/transport/context.h"
+
+#include <sstream>
+
 #include "gloo/common/utils.h"
 
 namespace gloo {

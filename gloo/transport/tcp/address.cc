@@ -9,9 +9,14 @@
 #include "gloo/transport/tcp/address.h"
 
 #include <arpa/inet.h>
+#include <errno.h>
+#include <netinet/in.h>
+#include <stdio.h>
 #include <string.h>
 #include <memory>
 #include <mutex>
+#include <stdexcept>
+#include <utility>
 
 #include "gloo/common/logging.h"
 

@@ -1,5 +1,6 @@
 #include <gloo/transport/tcp/helpers.h>
 
+#include <gloo/transport/tcp/address.h>
 namespace gloo {
 namespace transport {
 namespace tcp {

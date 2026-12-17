@@ -8,11 +8,15 @@
 
 #include "gloo/transport/ibverbs/unbound_buffer.h"
 
+#include <errno.h>
 #include <cstring>
+#include <vector>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
 #include "gloo/transport/ibverbs/context.h"
+#include "gloo/transport/remote_key.h"
+#include "infiniband/verbs.h"
 
 namespace gloo {
 namespace transport {

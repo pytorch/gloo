@@ -8,7 +8,10 @@
 
 #pragma once
 
+#include <stdint.h>
+
 #include "gloo/transport/ibverbs/device.h"
+#include "infiniband/verbs.h"
 
 namespace gloo {
 namespace transport {
