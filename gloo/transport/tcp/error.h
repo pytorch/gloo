@@ -9,7 +9,9 @@
 #pragma once
 
 #include <gloo/transport/tcp/address.h>
+#include <sys/types.h>
 #include <string>
+#include <utility>
 
 namespace gloo {
 namespace transport {

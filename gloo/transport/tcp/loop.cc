@@ -9,9 +9,11 @@
 #include <gloo/transport/tcp/loop.h>
 #include <gloo/transport/tcp/timer.h>
 
+#include <errno.h>
 #include <fcntl.h>
 #include <string.h>
 #include <unistd.h>
+#include <utility>
 
 #include <array>
 
