@@ -8,6 +8,7 @@
 
 #include "gloo/transport/ibverbs/address.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #include <array>

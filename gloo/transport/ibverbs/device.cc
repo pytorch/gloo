@@ -8,9 +8,12 @@
 
 #include "gloo/transport/ibverbs/device.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
 #include <string.h>
+#include <exception>
+#include <sstream>
 
 #include <algorithm>
 

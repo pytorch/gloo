@@ -10,8 +10,10 @@
 
 #include <algorithm>
 #include <array>
+#include <compare>
 #include <iostream>
 #include <sstream>
+#include <utility>
 
 #include <errno.h>
 #include <fcntl.h>
@@ -24,6 +26,7 @@
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/transport/buffer.h"
 #include "gloo/transport/tcp/buffer.h"
 #include "gloo/transport/tcp/context.h"
 #include "gloo/transport/tcp/unbound_buffer.h"
