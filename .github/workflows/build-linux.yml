@@ -82,9 +82,17 @@ jobs:
           mkdir -p build
           cd build
           cmake ../ -DCMAKE_VERBOSE_MAKEFILE=ON -DBUILD_TEST=ON \
+            -DCMAKE_INSTALL_PREFIX="$PWD/install" \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo ${{matrix.cmake_args}} \
             -DOPENSSL_ROOT_DIR=${{ matrix.openssl == 'system' && '/usr' || '/opt/openssl' }}
           make
+      - name: Build examples against installed Gloo
+        if: matrix.cmake_args == ''
+        run: |
+          cmake --install build
+          cmake -S gloo/test/installed -B build/installed-examples \
+            -DGloo_DIR="$PWD/build/install/share/cmake/Gloo"
+          cmake --build build/installed-examples
       - name: Test
         run: |
           LD_LIBRARY_PATH=/opt/openssl:/opt/openssl/lib:$LD_LIBRARY_PATH ./build/gloo/test/gloo_test
