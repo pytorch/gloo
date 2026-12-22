@@ -7,11 +7,18 @@
  */
 
 #include "gloo/test/multiproc_test.h"
+#include "gtest/gtest.h"
 
 #include <fcntl.h>
 #include <ftw.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include <array>
 #include <sstream>
 #include <string>

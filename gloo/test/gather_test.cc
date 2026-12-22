@@ -7,7 +7,17 @@
  */
 
 #include "gloo/gather.h"
+
+#include <functional>
+#include <string>
+#include <tuple>
+#include <variant>
+#include <vector>
+
+#include "gloo/common/error.h"
+#include "gloo/context.h"
 #include "gloo/test/base_test.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {

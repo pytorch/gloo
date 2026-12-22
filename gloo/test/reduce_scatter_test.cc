@@ -6,13 +6,23 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+#include <algorithm>
 #include <functional>
+#include <initializer_list>
+#include <memory>
+#include <string>
 #include <thread>
+#include <tuple>
+#include <utility>
+#include <variant>
 #include <vector>
 
 #include "gloo/common/aligned_allocator.h"
+#include "gloo/context.h"
 #include "gloo/reduce_scatter.h"
 #include "gloo/test/base_test.h"
+#include "gloo/types.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {

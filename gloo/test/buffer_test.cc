@@ -6,10 +6,16 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+#include <array>
 #include <functional>
-#include <thread>
+#include <memory>
+#include <string>
 
+#include "gloo/context.h"
 #include "gloo/test/base_test.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/pair.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {

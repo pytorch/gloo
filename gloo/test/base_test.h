@@ -11,15 +11,24 @@
 #include <gtest/gtest.h>
 
 #include <atomic>
+#include <condition_variable>
+#include <cstddef>
 #include <exception>
 #include <functional>
+#include <memory>
+#include <mutex>
 #include <stdexcept>
+#include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
+#include "gloo/common/logging.h"
 #include "gloo/config.h"
+#include "gloo/context.h"
 #include "gloo/rendezvous/context.h"
 #include "gloo/rendezvous/hash_store.h"
+#include "gloo/transport/device.h"
 #include "gloo/types.h"
 
 #if GLOO_HAVE_TRANSPORT_TCP

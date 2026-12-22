@@ -8,11 +8,21 @@
 
 #include <array>
 #include <functional>
+#include <memory>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <variant>
 #include <vector>
 
 #include "gloo/allgather.h"
 #include "gloo/common/common.h"
+#include "gloo/common/logging.h"
+#include "gloo/context.h"
 #include "gloo/test/base_test.h"
+#include "gloo/transport/remote_key.h"
+#include "gloo/transport/unbound_buffer.h"
+#include "gtest/gtest.h"
 
 namespace gloo {
 namespace test {
