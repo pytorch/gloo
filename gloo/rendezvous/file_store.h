@@ -10,8 +10,11 @@
 
 #include "gloo/rendezvous/store.h"
 
+#include <chrono>
 #include <condition_variable>
 #include <mutex>
+#include <string>
+#include <vector>
 
 namespace gloo {
 namespace rendezvous {

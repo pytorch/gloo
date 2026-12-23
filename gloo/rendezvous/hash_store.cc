@@ -8,8 +8,11 @@
 
 #include "gloo/rendezvous/hash_store.h"
 
+#include <utility>
+
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/common/string.h"
 
 namespace gloo {
 namespace rendezvous {

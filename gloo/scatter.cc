@@ -8,10 +8,11 @@
 
 #include "gloo/scatter.h"
 
-#include <algorithm>
 #include <cstring>
 
 #include "gloo/common/logging.h"
+#include "gloo/context.h"
+#include "gloo/transport/unbound_buffer.h"
 #include "gloo/types.h"
 
 namespace gloo {

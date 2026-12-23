@@ -9,10 +9,16 @@
 #pragma once
 
 #include <math.h>
+#include <stddef.h>
+#include <cmath>
+#include <memory>
+#include <vector>
 
 #include "gloo/algorithm.h"
 #include "gloo/common/logging.h"
 #include "gloo/context.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/pair.h"
 
 namespace gloo {
 

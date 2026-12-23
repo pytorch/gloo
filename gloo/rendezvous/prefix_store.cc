@@ -9,6 +9,10 @@
 #include "prefix_store.h"
 
 #include <sstream>
+#include <utility>
+#include <vector>
+
+#include "gloo/common/error.h"
 
 namespace gloo {
 namespace rendezvous {

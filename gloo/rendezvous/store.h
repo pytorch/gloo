@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include <stdint.h>
 #include <chrono>
 #include <string>
 #include <vector>

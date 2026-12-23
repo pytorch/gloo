@@ -10,11 +10,18 @@
 
 #include <math.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <string.h>
+#include <algorithm>
+#include <cmath>
+#include <memory>
+#include <vector>
 
 #include "gloo/algorithm.h"
 #include "gloo/common/error.h"
 #include "gloo/context.h"
+#include "gloo/transport/buffer.h"
+#include "gloo/transport/pair.h"
 
 namespace gloo {
 

@@ -10,11 +10,11 @@
 
 #include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <array>
+#include <compare>
 #include <fstream>
 #include <functional>
 #include <iostream>
@@ -28,6 +28,7 @@
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
+#include "gloo/common/string.h"
 
 namespace gloo {
 namespace rendezvous {

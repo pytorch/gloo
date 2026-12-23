@@ -8,7 +8,11 @@
 
 #include "gloo/rendezvous/redis_store.h"
 
+#include <stddef.h>
+#include <compare>
 #include <thread>
+
+#include <hiredis/read.h>
 
 #include "gloo/common/error.h"
 #include "gloo/common/logging.h"
