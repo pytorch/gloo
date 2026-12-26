@@ -22,6 +22,11 @@ if(USE_TCP_OPENSSL_LOAD)
     "${CMAKE_CURRENT_SOURCE_DIR}/dynamic_library_test.cc"
     )
 endif()
+if(USE_LIBUV)
+  list(APPEND GLOO_TEST_SRCS
+    "${CMAKE_CURRENT_SOURCE_DIR}/uv_test.cc"
+    )
+endif()
 set(GLOO_TEST_LIBRARIES)
 
 if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")

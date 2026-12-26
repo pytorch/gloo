@@ -302,22 +302,53 @@ void Device::connect(
 // the pair has connected and identified itself as destined for this
 // address. To do so, we register the callback for the sequence number
 // associated with the address. If this connection already exists,
-// deal with it here.
+// deal with it here. If the timeout expires first, the callback is
+// called with an associated error event.
 //
 void Device::connectAsListener(
     const Address& local,
     std::chrono::milliseconds timeout,
     ConnectCallback connectCallback) {
   defer([=] {
+    const auto seq = local.getSeq();
     decltype(pendingConnections_)::mapped_type pendingConnection;
 
     // Find pending connection, or stash the connect callback.
     {
       std::lock_guard<std::mutex> guard(mutex_);
-      auto it = pendingConnections_.find(local.getSeq());
+      auto it = pendingConnections_.find(seq);
       if (it == pendingConnections_.end()) {
-        // TODO(pietern): Handle timeout.
-        pendingConnectCallbacks_[local.getSeq()] = std::move(connectCallback);
+        if (timeout == kNoTimeout) {
+          pendingConnectCallbacks_[seq] = connectCallback;
+          return;
+        }
+
+        // Stop the timer if the other side connects in time.
+        auto timer = loop_->resource<libuv::Timer>();
+        pendingConnectCallbacks_[seq] = [timer, connectCallback](
+                                            std::shared_ptr<libuv::TCP> tcp,
+                                            const libuv::ErrorEvent& event) {
+          timer->close();
+          connectCallback(std::move(tcp), event);
+        };
+
+        // Call callback with error if the timer fires first. Keep an entry
+        // for this sequence number, such that a late connection is closed
+        // instead of held for a pair that no longer waits for it.
+        timer->once<libuv::TimerEvent>([this, seq, connectCallback](
+                                           const libuv::TimerEvent&,
+                                           libuv::Timer& handle) {
+          {
+            std::lock_guard<std::mutex> guard(mutex_);
+            pendingConnectCallbacks_[seq] = [](std::shared_ptr<libuv::TCP> tcp,
+                                               const libuv::ErrorEvent&) {
+              tcp->close();
+            };
+          }
+          handle.close();
+          connectCallback(nullptr, libuv::ErrorEvent(UV_ETIMEDOUT));
+        });
+        timer->start(timeout);
         return;
       }
 
@@ -376,15 +407,9 @@ void Device::connectAsInitiator(
     // It must be cleared upon success.
     auto errorListener = tcp->once<libuv::ErrorEvent>(
         [=](const libuv::ErrorEvent& event, libuv::TCP& handle) {
-          // If a request against this handle was canceled,
-          // it must have been due to the timeout firing.
-          // The timeout will call the callback with the
-          // UV_ETIMEDOUT status and close the handle.
-          if (event.code() != UV_ECANCELED) {
-            fn(nullptr, event);
-            handle.close();
-            timer->close();
-          }
+          fn(nullptr, event);
+          handle.close();
+          timer->close();
         });
 
     // Write sequence number as soon as the connection is made.
@@ -396,21 +421,29 @@ void Device::connectAsInitiator(
 
     // Call callback with success if the sequence number was written.
     // In nominal operation, this listener will fire at least once.
-    tcp->once<libuv::WriteEvent>(
+    auto writeListener = tcp->once<libuv::WriteEvent>(
         [=](const libuv::WriteEvent&, libuv::TCP& handle) {
           handle.erase(errorListener);
           timer->close();
           fn(handle.shared_from_this(), libuv::ErrorEvent(0));
         });
 
+    // Call callback with error if the timeout expired.
+    // The listeners must be cleared, because a request that completes at
+    // the same time is still reported after closing the handle. By then,
+    // the pair that the callback belongs to may no longer exist.
     timer->once<libuv::TimerEvent>(
         [=](const libuv::TimerEvent&, libuv::Timer& handle) {
-          fn(nullptr, libuv::ErrorEvent(ETIMEDOUT));
+          tcp->erase(errorListener);
+          tcp->erase(writeListener);
+          fn(nullptr, libuv::ErrorEvent(UV_ETIMEDOUT));
           tcp->close();
           handle.close();
         });
 
-    timer->start(timeout);
+    if (timeout != kNoTimeout) {
+      timer->start(timeout);
+    }
     tcp->connect((const sockaddr&)remote.getSockaddr());
   });
 }
