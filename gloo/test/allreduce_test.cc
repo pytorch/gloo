@@ -9,6 +9,7 @@
 #include <stdlib.h>
 
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <thread>
 #include <vector>
@@ -27,13 +28,14 @@ namespace {
 
 // RAII handle for aligned buffer
 template <typename T>
-#ifdef _WIN32
-std::vector<T> newBuffer(int size) {
-  return std::vector<T>(size);
-#else
 std::vector<T, aligned_allocator<T, kBufferAlignment>> newBuffer(int size) {
   return std::vector<T, aligned_allocator<T, kBufferAlignment>>(size);
-#endif
+}
+
+TEST(AlignedAllocatorTest, BufferAlignment) {
+  auto buffer = newBuffer<float>(17);
+  const auto address = reinterpret_cast<std::uintptr_t>(buffer.data());
+  EXPECT_EQ(address % kBufferAlignment, 0);
 }
 
 // Function to instantiate and run algorithm.

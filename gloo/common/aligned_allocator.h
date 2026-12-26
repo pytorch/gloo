@@ -11,6 +11,10 @@
 #include <cstdlib>
 #include <memory>
 
+#ifdef _WIN32
+#include <malloc.h>
+#endif
+
 namespace gloo {
 
 // Align buffers to 32 bytes to support vectorized code
@@ -49,16 +53,27 @@ class aligned_allocator {
   }
 
   inline pointer allocate(size_type sz) {
+#ifdef _WIN32
+    auto p = static_cast<pointer>(_aligned_malloc(sizeof(T) * sz, ALIGNMENT));
+    if (!p && sz != 0) {
+      abort();
+    }
+#else
     pointer p;
     if (posix_memalign(
             reinterpret_cast<void**>(&p), ALIGNMENT, sizeof(T) * sz)) {
       abort();
     }
+#endif
     return p;
   }
 
   void deallocate(pointer p, size_type /*sz*/) {
+#ifdef _WIN32
+    _aligned_free(p);
+#else
     free(p);
+#endif
   }
 };
 
