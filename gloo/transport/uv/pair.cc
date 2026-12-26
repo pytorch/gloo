@@ -116,6 +116,10 @@ void Pair::connectCallback(
     if (error) {
       errno_ = error.code();
       state_ = CLOSED;
+
+      // Wake up connect function. Hold the lock while notifying, because
+      // the pair can be destroyed as soon as the connect function returns.
+      cv_.notify_all();
       return;
     }
 
