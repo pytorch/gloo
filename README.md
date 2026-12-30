@@ -89,7 +89,7 @@ To build the tests, run:
 ``` shell
 mkdir -p build
 cd build
-cmake ../ -DBUILD_TEST=1 -DGTEST_ROOT=/some/path (if using custom install)
+cmake ../ -DBUILD_TEST=1  # add -DGTEST_ROOT=/some/path for a custom install
 make
 ls -l gloo/test/gloo_test*
 ```
